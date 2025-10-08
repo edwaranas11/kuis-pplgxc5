@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kuis PPLG - Pemrograman dan Algoritma</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f9;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background-color: #1e3a8a;
+      color: white;
+    }
+    header img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e3a8a;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options label {
+      display: block;
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #f9f9f9;
+      transition: background 0.2s;
+    }
+    .options label:hover {
+      background-color: #e0e7ff;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1e3a8a;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3749a2;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #d1fae5;
+      border-left: 5px solid #10b981;
+      border-radius: 5px;
+      display: none;
+    }
+    .correct {
+      background-color: #d1fae5;
+      border-color: #10b981;
+    }
+    .incorrect {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://edwaranas11.github.io/soal-pplg1/LOGO%20SMK.png" alt="Logo Sekolah" />
+    <h1>Kuis PPLG - Pemrograman & Algoritma</h1>
+    <p>Oleh Edwar Anas, S.Kom</p>
+  </header>
+
+  <div class="container" id="quiz-container">
+    <form id="quizForm"></form>
+    <div class="result" id="resultBox"></div>
+    <button type="button" onclick="submitQuiz()">Selesai</button>
+    <button type="button" onclick="location.reload()" style="display: none;" id="retryBtn">Coba Lagi</button>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "1. Apa yang dimaksud dengan algoritma dalam pemrograman?", options: ["Bahasa pemrograman", "Langkah-langkah logis untuk menyelesaikan masalah", "Kode sumber program", "Perintah sistem operasi"], answer: 1 },
+      { question: "2. Struktur dasar algoritma terdiri dari…", options: ["Urutan, seleksi, perulangan", "Input, output, file", "Array, objek, string", "Hardware, software, brainware"], answer: 0 },
+      { question: "3. Bahasa pemrograman yang umum digunakan untuk pengembangan web adalah…", options: ["HTML dan CSS", "Python dan JavaScript", "SQL dan Excel", "C dan Assembly"], answer: 1 },
+      { question: "4. Dalam algoritma, percabangan digunakan untuk…", options: ["Menentukan pilihan berdasarkan kondisi", "Mengulang perintah tertentu", "Mengakhiri program", "Menghapus variabel"], answer: 0 },
+      { question: "5. Struktur pengulangan yang akan dijalankan minimal sekali adalah…", options: ["For", "While", "Do-While", "Repeat Until"], answer: 2 },
+      { question: "6. Variabel digunakan untuk…", options: ["Menyimpan data sementara", "Menampilkan teks di layar", "Menghitung kecepatan CPU", "Mengatur jaringan"], answer: 0 },
+      { question: "7. Dalam bahasa C++, perintah untuk menampilkan teks ke layar adalah…", options: ["print()", "echo", "cout <<", "write()"], answer: 2 },
+      { question: "8. Apa hasil dari kode: for(i=1; i<=3; i++){ console.log(i); } ?", options: ["1 2 3", "0 1 2", "1 2 3 4", "3 2 1"], answer: 0 },
+      { question: "9. Pseudocode digunakan untuk…", options: ["Membuat diagram alur", "Menulis algoritma secara sederhana tanpa sintaks bahasa tertentu", "Menggambar flowchart", "Menjalankan kode program"], answer: 1 },
+      { question: "10. Simbol belah ketupat dalam flowchart digunakan untuk…", options: ["Proses", "Mulai/Selesai", "Keputusan", "Input/Output"], answer: 2 },
+      { question: "11. Dalam pemrograman, array digunakan untuk…", options: ["Menyimpan banyak nilai dalam satu variabel", "Menampilkan hasil program", "Menjalankan perulangan", "Membuat keputusan"], answer: 0 },
+      { question: "12. Operator ‘==’ dalam pemrograman berarti…", options: ["Penugasan", "Pembagian", "Perbandingan sama dengan", "Penggabungan string"], answer: 2 },
+      { question: "13. Fungsi utama compiler adalah…", options: ["Menerjemahkan kode sumber menjadi kode mesin", "Menjalankan sistem operasi", "Menampilkan output program", "Menulis algoritma"], answer: 0 },
+      { question: "14. Dalam bahasa pemrograman, komentar digunakan untuk…", options: ["Menjalankan perintah tambahan", "Menjelaskan kode agar mudah dipahami", "Menghapus kode otomatis", "Menambah kecepatan program"], answer: 1 },
+      { question: "15. Dalam logika pemrograman, nilai ‘true’ dan ‘false’ termasuk tipe data…", options: ["String", "Integer", "Boolean", "Float"], answer: 2 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerHTML = `<h2>${q.question}</h2><div class="options">` +
+        q.options.map((opt, i) => `
+          <label>
+            <input type="radio" name="q${index}" value="${i}"/> ${opt}
+          </label>`).join("") +
+        `</div><div class="feedback" id="feedback${index}"></div>`;
+      quizForm.appendChild(div);
+    });
+
+    function submitQuiz() {
+      const answers = questions.map((_, i) =>
+        document.querySelector(`input[name="q${i}"]:checked`)
+      );
+
+      if (answers.includes(null)) {
+        alert("Silakan jawab semua soal terlebih dahulu!");
+        return;
+      }
+
+      let score = 0;
+      answers.forEach((ans, i) => {
+        const correct = questions[i].answer;
+        const feedbackEl = document.getElementById(`feedback${i}`);
+        const labels = document.querySelectorAll(`input[name="q${i}"]`);
+
+        labels.forEach(input => {
+          const label = input.closest("label");
+          label.classList.remove("correct", "incorrect");
+          if (parseInt(input.value) === correct) {
+            label.classList.add("correct");
+          }
+        });
+
+        if (parseInt(ans.value) === correct) {
+          score++;
+          feedbackEl.textContent = "✔ Benar";
+          feedbackEl.style.color = "green";
+        } else {
+          feedbackEl.textContent = `✖ Salah. Jawaban yang benar: ${questions[i].options[correct]}`;
+          feedbackEl.style.color = "red";
+          ans.closest("label").classList.add("incorrect");
+        }
+      });
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `<strong>Skor Kamu: ${score} / ${questions.length}</strong><br>Terus semangat belajar ya!`;
+
+      document.querySelector("button[onclick='submitQuiz()']").style.display = "none";
+      document.getElementById("retryBtn").style.display = "inline-block";
+    }
+  </script>
+</body>
+</html>
